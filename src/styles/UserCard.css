@@ -1,0 +1,71 @@
+@import "./variables.css";
+
+
+.user-card {
+  position: relative;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.user-card-inner {
+  text-align: center;
+  border-radius: var(--border-radius);
+  padding: 20px 10px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  transition: all 0.3s ease;
+  min-height: 220px;
+}
+
+.user-card-avatar {
+  margin-bottom: 12px;
+  background-color: var(--primary-color);
+}
+
+.user-card-name {
+  margin: 8px 0 4px 0;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.user-card-email {
+  display: block;
+  font-size: 14px;
+  color: var(--secondary-color, #666);
+}
+
+/* Dark overlay */
+.user-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Actions container (for animation) */
+.user-card-actions {
+  display: flex;
+  gap: 16px;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.user-card:hover .user-card-overlay {
+  opacity: 1;
+}
+
+.user-card:hover .user-card-actions {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Dim background content when hovering */
+.user-card:hover .user-card-inner {
+  filter: blur(1px) brightness(0.7);
+}

@@ -1,24 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import LoginPage from "./pages/LoginPage";
+import UserListPage from "./pages/UserListPage";
+import NotFound from "./pages/NotFound";
+import AppLayout from "./layouts/AppLayout";
 
 function App() {
+  const { token } = useSelector((state) => state.auth);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={token ? <Navigate to="/users" /> : <LoginPage />} />
+        {token && (
+          <>
+            <Route
+              path="/users"
+              element={
+                <AppLayout>
+                  <UserListPage />
+                </AppLayout>
+              }
+            />
+          </>
+        )}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Router>
   );
 }
 

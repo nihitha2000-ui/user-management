@@ -1,0 +1,50 @@
+@import "./variables.css";
+
+/* Sidebar logo */
+.app-logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  color: var(--text-color);
+}
+
+/* Header */
+.app-header {
+  background: var(--card-bg);
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s;
+}
+
+.app-title {
+  margin: 0;
+  color: var(--text-color);
+}
+
+.app-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.collapse-icon {
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.3s;
+  color: var(--text-color);
+}
+
+/* Content */
+.app-content {
+  margin: 20px;
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  transition: background 0.3s, box-shadow 0.3s;
+}
